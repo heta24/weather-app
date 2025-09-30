@@ -1,0 +1,150 @@
+/* ================= Basic Setup ================= */
+body {
+  font-family: 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  transition: background 1.5s ease-in-out;
+  background: linear-gradient(to right, #34495e, #2c3e50);
+}
+
+.container {
+  text-align: center;
+  background: rgba(0,0,0,0.5);
+  padding: 30px;
+  border-radius: 15px;
+  width: 380px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.7);
+  animation: fadeIn 1s ease-in-out;
+}
+
+input, button {
+  padding: 10px;
+  border-radius: 5px;
+  border: none;
+  outline: none;
+}
+
+input {
+  width: 200px;
+  margin-right: 10px;
+}
+
+button {
+  background: #ff8c00;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+/* ================= Current Weather ================= */
+.weather-card {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.1);
+  animation: fadeIn 1s ease forwards;
+}
+
+.weather-card img {
+  width: 80px;
+  animation: bounce 2s infinite;
+}
+
+/* ================= Forecast Container ================= */
+.forecast-container {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between; /* evenly space cards */
+  gap: 10px;
+  flex-wrap: nowrap; /* prevent wrapping */
+}
+
+/* ================= Forecast Cards (Perfect Square & Responsive) ================= */
+.forecast-card {
+  flex: 1;                    /* equal space for each card */
+  max-width: 130px;           /* max width per card */
+  aspect-ratio: 1 / 1;        /* keeps square shape */
+  padding: 8px;
+  border-radius: 15px;
+  background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(0,0,0,0.1));
+  color: #fff;
+  text-shadow: 0 0 3px #000;
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+
+  font-size: clamp(10px, 1vw, 12px);  /* responsive font size */
+  overflow-wrap: break-word;
+  overflow: hidden;
+
+  box-shadow: 5px 5px 15px rgba(0,0,0,0.6), -5px -5px 15px rgba(255,255,255,0.1);
+  transition: transform 0.3s, box-shadow 0.3s, background 0.5s;
+  animation: fadeInUp 1s ease forwards;
+}
+
+.forecast-card img {
+  width: clamp(30px, 10%, 40px);  /* responsive icon size */
+  animation: bounce 2s infinite;
+}
+
+.forecast-card:hover {
+  transform: translateY(-10px) scale(1.05) rotateX(2deg) rotateY(2deg);
+  box-shadow: 8px 8px 25px rgba(0,0,0,0.7), -8px -8px 25px rgba(255,255,255,0.2);
+  background: linear-gradient(145deg, rgba(255,255,255,0.2), rgba(0,0,0,0.2));
+}
+
+/* ================= Animations ================= */
+@keyframes fadeIn {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* ================= Background Gradients Based on Weather ================= */
+body.sunny { background: linear-gradient(to right, #f7d358, #f1c40f); }
+body.rainy { background: linear-gradient(to right, #5dade2, #3498db); }
+body.cloudy { background: linear-gradient(to right, #95a5a6, #7f8c8d); }
+body.default { background: linear-gradient(to right, #34495e, #2c3e50); }
+
+/* ================= Media Queries for Responsiveness ================= */
+
+/* Tablets */
+@media (max-width: 900px) {
+  .forecast-card {
+    max-width: 100px;
+    font-size: clamp(9px, 2vw, 11px);
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .forecast-container {
+    gap: 5px;
+  }
+  .forecast-card {
+    max-width: 90px;
+    font-size: clamp(8px, 3vw, 10px);
+  }
+}
